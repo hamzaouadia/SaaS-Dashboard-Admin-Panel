@@ -1,0 +1,63 @@
+# Dependabot configuration for automated dependency updates
+version: 2
+updates:
+  # npm dependencies (package.json)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 10
+    reviewers:
+      - "hamzaouadia"
+    labels:
+      - "dependencies"
+      - "npm"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    groups:
+      development-dependencies:
+        patterns:
+          - "@types/*"
+          - "eslint*"
+          - "prettier*"
+          - "tailwind*"
+          - "typescript*"
+      production-dependencies:
+        patterns:
+          - "next*"
+          - "react*"
+          - "prisma*"
+          - "@prisma/*"
+          - "next-auth*"
+          - "stripe*"
+          - "@stripe/*"
+          - "zod*"
+          - "recharts*"
+          - "lucide-react*"
+          - "clsx*"
+          - "tailwind-merge*"
+          - "date-fns*"
+          - "@hookform/*"
+          - "react-hook-form*"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "hamzaouadia"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
